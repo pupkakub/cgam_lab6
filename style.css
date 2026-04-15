@@ -1,0 +1,229 @@
+/* базові налаштування та скидання */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #05050a;
+  --surface: #0b1021;
+  --border: #1f1440;
+  --accent: #b026ff;
+  --accent2: #00e5ff;
+  --text: #e2e8f0;
+  --muted: #60a5fa;
+  --radius: 10px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.canvas-area {
+  flex: 1;
+  position: relative;
+  /* радіальний градієнт фону */
+  background: radial-gradient(ellipse at 50% 40%, #46cfe7 0%, #000000 100%);
+}
+
+/* макет */
+.layout {
+  display: flex;
+  height: 100vh;
+}
+
+/* бічна панель */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 20px 16px 16px;
+  gap: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.sidebar-header {
+  margin-bottom: 18px;
+}
+
+.lab-tag {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.sidebar-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: .06em;
+}
+
+/* групи елементів керування */
+.controls { display: flex; flex-direction: column; gap: 14px; }
+.control-group { display: flex; flex-direction: column; gap: 6px; }
+
+.group-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.val {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 11px;
+}
+
+/* групи кнопок */
+.btn-group { display: flex; gap: 4px; }
+
+.shape-btn, .mode-btn {
+  flex: 1;
+  padding: 6px 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.shape-btn:hover, .mode-btn:hover { border-color: var(--accent); color: var(--text); }
+
+.shape-btn.active, .mode-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* вибір кольору */
+.color-pick {
+  width: 100%;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  cursor: pointer;
+  padding: 2px;
+}
+
+/* повзунки */
+.slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .1s;
+}
+
+.slider::-webkit-slider-thumb:hover { transform: scale(1.25); }
+
+/* перемикачі */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  user-select: none;
+}
+
+.toggle input { display: none; }
+
+.toggle-track {
+  width: 34px; height: 18px;
+  background: var(--border);
+  border-radius: 9px;
+  position: relative;
+  transition: background .2s;
+}
+
+.toggle input:checked + .toggle-track { background: var(--accent); }
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  transition: left .2s;
+}
+
+.toggle input:checked + .toggle-track .toggle-thumb { left: 18px; }
+
+/* вікно формули */
+.formula-box {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.formula-title {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 6px;
+}
+
+.formula-box code {
+  font-size: 11px;
+  color: var(--accent2);
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+#glCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* підказка */
+.hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--muted);
+  pointer-events: none;
+  letter-spacing: .05em;
+}
